@@ -1,0 +1,44 @@
+name: Release
+
+# Tag one package to publish it:  git tag openagentmemory@0.1.0 && git push --tags
+on:
+  push:
+    tags: ['*@*']
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write        # npm trusted publishing, no stored token
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      - name: Work out which package the tag names
+        id: pkg
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          echo "dir=${tag%@*}"     >> "$GITHUB_OUTPUT"
+          echo "version=${tag##*@}" >> "$GITHUB_OUTPUT"
+
+      - run: npm install
+
+      - name: Refuse to publish if the tag and the manifest disagree
+        run: |
+          dir="${{ steps.pkg.outputs.dir }}"
+          want="${{ steps.pkg.outputs.version }}"
+          got=$(node -p "require('./packages/$dir/package.json').version")
+          if [ "$got" != "$want" ]; then
+            echo "::error::tag says $want but packages/$dir/package.json says $got"
+            exit 1
+          fi
+
+      - run: npm run check --workspace "${{ steps.pkg.outputs.dir }}"
+
+      - run: npm publish --provenance --workspace "${{ steps.pkg.outputs.dir }}"
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

@@ -1,0 +1,20 @@
+{
+  "name": "@agentpackages/monorepo",
+  "private": true,
+  "description": "Monorepo for the openagent* family of packages.",
+  "license": "MIT",
+  "author": "Roshan Sharma",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "new": "node scripts/new-package.js",
+    "check": "node scripts/workspaces.js check",
+    "test": "node scripts/workspaces.js test",
+    "release": "node scripts/release.js"
+  }
+}
