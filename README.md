@@ -62,7 +62,7 @@ So: build the fundamentals in the open, keep them dependency-free and vendor
 
 | repo | package | what it is |
 |---|---|---|
-| **[agentskills](https://github.com/roshaninfordham/agentskills)** | [`openagentskills`](https://www.npmjs.com/package/openagentskills) | The skill library — procedural knowledge any agent can search and load on demand, via MCP, CLI, or plain markdown |
+| **[agentskills](https://github.com/roshanoss/agentskills)** | [`openagentskills`](https://www.npmjs.com/package/openagentskills) | The skill library — procedural knowledge any agent can search and load on demand, via MCP, CLI, or plain markdown |
 
 The skill library lives in its own repo on purpose: it is a *content* project, and
 its contributors write prose rather than JavaScript. They should not have to clone
@@ -79,7 +79,7 @@ placeholder packages are a bad idea rather than a free option. Candidates:
 - **evals** — a small evaluation harness with no service behind it
 - **registry** — discovery for agent-facing resources
 
-If you want one of these, [open an issue](https://github.com/roshaninfordham/agentpackages/issues).
+If you want one of these, [open an issue](https://github.com/roshanoss/agentpackages/issues).
 If you want to *write* one, even better.
 
 ## How it works
@@ -129,8 +129,8 @@ Anyone, anywhere. That is the entire point of building this in the open.
 - **A package you wish existed** — open an issue, or scaffold it and open a PR
 - **A fix or an improvement** — straight to a PR
 - **A skill** rather than a package — that belongs in
-  [agentskills](https://github.com/roshaninfordham/agentskills), and there are
-  [good first issues](https://github.com/roshaninfordham/agentskills/issues) waiting
+  [agentskills](https://github.com/roshanoss/agentskills), and there are
+  [good first issues](https://github.com/roshanoss/agentskills/issues) waiting
 
 The one hard constraint is **zero runtime dependencies**. It is why these install
 instantly and have nothing to audit, and it is the property most likely to erode
